@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# UPDATE THIS URL FOR EACH CLIENT
+Sitemap: https://www.your-client-domain.com/sitemap.xml
