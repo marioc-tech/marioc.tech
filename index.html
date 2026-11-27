@@ -1,32 +1,75 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Client Website | Built by CyWebDesigns</title>
-    <meta name="description" content="Site description goes here.">
-    
-    <link rel="shortcut icon" href="#" type="image/x-icon">
-    <link rel="icon" href="/favicon.ico">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mario C.</title>
+    <meta name="description" content="I build apps and websites. Here's what I'm working on." />
+    <link rel="canonical" href="https://marioc.tech/" />
+    <meta name="theme-color" content="#0D0A14" />
+    <meta name="author" content="Mario C." />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Mario C." href="https://marioc.tech/rss.xml" />
 
-</head>
-<body class="bg-white text-black antialiased font-sans">
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="Mario C." />
+    <meta property="og:url" content="https://marioc.tech/" />
+    <meta property="og:title" content="Mario C." />
+    <meta property="og:description" content="I build apps and websites. Here's what I'm working on." />
+    <meta property="og:image" content="https://marioc.tech/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mario C." />
 
-    <nav class="fixed top-0 w-full z-50 p-4">
-        <div class="container mx-auto">
-            </div>
-    </nav>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mario C." />
+    <meta name="twitter:description" content="I build apps and websites. Here's what I'm working on." />
+    <meta name="twitter:image" content="https://marioc.tech/og/default.png" />
 
-    <header class="min-h-screen flex items-center justify-center bg-gray-100">
-        <h1 class="text-4xl font-bold text-blue-600">
-            Agency Template Ready
-        </h1>
-    </header>
+    <script>
+      ;(function () {
+        document.documentElement.classList.add('js')
+        try {
+          var theme = localStorage.getItem('marioc-theme') === 'light' ? 'light' : 'dark'
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F4FB' : '#0D0A14')
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+        setTimeout(function () {
+          document.querySelectorAll('.reveal:not(.is-in)').forEach(function (el) {
+            el.classList.add('is-in')
+          })
+        }, 2500)
+      })()
+    </script>
+    <style>
+      html { background: #0d0a14; }
+      html[data-theme='light'] { background: #f7f4fb; }
+    </style>
 
-    <script type="module" src="./src/main.js"></script>
-</body>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mario C.",
+        "alternateName": "Marios Charalambous",
+        "url": "https://marioc.tech/",
+        "description": "Tech and lifestyle. I build apps and websites and write about how I work and live.",
+        "sameAs": [
+          "https://www.youtube.com/@marioc-tech",
+          "https://www.instagram.com/marioc.tech",
+          "https://x.com/marioc_tech"
+        ]
+      }
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bd154124-4b37-4cce-92a1-05fe33e186ce"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

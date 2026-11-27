@@ -1,20 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page Not Found</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Not found · Mario C.</title>
+    <meta name="description" content="This page is not on marioc.tech." />
+    <meta name="theme-color" content="#0D0A14" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      ;(function () {
+        document.documentElement.classList.add('js')
+        try {
+          var theme = localStorage.getItem('marioc-theme') === 'light' ? 'light' : 'dark'
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F4FB' : '#0D0A14')
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
     <style>
-        body { background: #111; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
-        h1 { font-size: 5rem; margin: 0; color: #D92837; }
-        p { color: #888; margin-bottom: 2rem; }
-        a { color: white; text-decoration: underline; }
+      html { background: #0d0a14; }
+      html[data-theme='light'] { background: #f7f4fb; }
     </style>
-</head>
-<body>
-    <h1>404</h1>
-    <p>The page you are looking for does not exist.</p>
-    <a href="/">Return Home</a>
-    <script type="module" src="./src/main.js"></script>
-</body>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bd154124-4b37-4cce-92a1-05fe33e186ce"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
