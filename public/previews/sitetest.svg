@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Sitetest placeholder preview">
+  <rect width="640" height="400" fill="#161222"/>
+  <circle cx="56" cy="56" r="7" fill="#8B5CF6"/>
+  <text x="56" y="210" fill="#F5F3FA" font-family="Inter, ui-sans-serif, sans-serif" font-size="42" font-weight="500">Sitetest</text>
+  <text x="56" y="258" fill="#8E86A3" font-family="Inter, ui-sans-serif, sans-serif" font-size="22">Placeholder preview</text>
+</svg>

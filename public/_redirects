@@ -1,0 +1,3 @@
+# Real pages are files (index.html, links.html, and the built route folders).
+# Cloudflare Pages serves 404.html for anything that is not a file.
+# Do not add a catch-all to index.html. That would hide real 404s.
