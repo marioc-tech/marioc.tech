@@ -1,51 +1,60 @@
 # marioc.tech
 
-Personal site for Mario C. A quiet portfolio and blog.
+One centred links page. Plain HTML and Tailwind v4, built with Vite. No framework, no tracking.
+Near-black and white carry the page; the violet accent only lifts the ring, the main button, the caps line and hovers.
 
-The stack is React, Vite, TypeScript, and Tailwind CSS. It is a static site. There is no backend. It deploys on Cloudflare Pages.
-
-## Run locally
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-The dev server prints a local URL. `/` is the portfolio. `/links` is the links page.
+## Change things
 
-## Build
+Everything people see is in `index.html`.
 
-```bash
-npm ci
-npm run build
-npm run preview
+- **A link:** each `<a class="link">` inside the "Find me online" list. Copy one to add another.
+- **The status pill:** "Right now I'm building a website checker", under the bio. Keep it to what you're building, never where you are.
+- **Push one video:** in the featured card, change the button's `href`, the title and the byline.
+- **Sitetest launch:** a ready row sits at the top of the links list, commented out. Add the live address, remove the comment lines, update the status pill.
+- **Work with me:** the last row in the links list, a `mailto:` link to me@marioc.tech. Change the address in both places if it ever moves.
+- **Share image:** `public/og-image.jpg`, 1200 × 630.
+- **Colours and font:** the `@theme` block in `src/input.css`. The accent is the `--color-accent*` tokens.
+- **Background:** `.nebula` in `src/input.css`. To calm it down, lower the alpha values in `.n1` to `.n4`.
+
+The profile block (avatar, name, bio, status) deliberately has no fade-in. It's the page's main paint, which Google measures, and a fade from invisible stops browsers recording it.
+
+When the page changes in a way you want Google to notice, update `dateModified` in the JSON-LD and `lastmod` in `public/sitemap.xml`.
+
+## Deploy on Cloudflare Pages
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variable: `NODE_VERSION` = `22`
+
+`public/_headers` sets the security and caching headers. `public/_redirects` sends the old site's addresses (`/links`, `/work`, `/blog`, `/vlog`) to the home page. `/uses` is deliberately not redirected, so the planned /uses page can go there. Cloudflare serves `404.html` for anything else that doesn't exist.
+
+## Files
+
 ```
-
-`npm run build` typechecks, writes `dist`, and refreshes `rss.xml`. Open Graph images are the files already in `public/og`. The build does not run Python.
-
-## Deploy
-
-See [DEPLOY.md](DEPLOY.md). On Cloudflare Pages, use the Vite preset, build command `npm run build`, output directory `dist`, and `NODE_VERSION` `20`. Then add the domain `marioc.tech`.
-
-## Edit the site
-
-Page copy, the Now status, projects, and social links live in `src/content/site.ts`. The Now line on `/links` shows the current time in Asia/Nicosia plus that status.
-
-Posts are Markdown files in `src/content/posts`. Each file starts with a short block:
-
-```md
----
-title: Sample post
-date: 2026-11-25
-summary: One line for the page description.
-sample: true
----
-
-The post itself.
+marioc.tech/
+├── public/
+│   ├── _headers
+│   ├── _redirects
+│   ├── apple-touch-icon.png
+│   ├── favicon.ico
+│   ├── fonts/            Source Sans 3, latin subset, SIL Open Font License
+│   ├── og-image.jpg
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── assets/images/avatar-round.webp
+│   ├── input.css
+│   └── main.js           the share button
+├── .gitignore
+├── 404.html
+├── index.html
+├── package.json
+└── vite.config.js
 ```
-
-The home page lists the latest posts and links to `/links`. `/blog` lists all of them, with search, tags, and a reading time. Add tags as a comma-separated line, `tags: sample, notes`. `/work` uses the project list. A project can set `image` to a preview shown on hover. `/uses` reads its line from the config.
-
-`sample-post.md` is only there so the blog layout has a page. Delete it when a real post replaces it.
-
-The newsletter form does not send anywhere. There is a TODO in `src/components/Newsletter.tsx` and in the config for connecting a provider. Until that request succeeds, the form tells the reader it is not connected. It never pretends the signup worked.

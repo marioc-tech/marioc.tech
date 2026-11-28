@@ -1,3 +1,13 @@
-# Real pages are files (index.html, links.html, and the built route folders).
-# Cloudflare Pages serves 404.html for anything that is not a file.
-# Do not add a catch-all to index.html. That would hide real 404s.
+# The old site had these pages. Anyone arriving from an old link lands on the new page.
+# /uses is left alone on purpose: a real /uses page is planned for December.
+/links      /  301
+/links/     /  301
+/work       /  301
+/work/      /  301
+/work/*     /  301
+/vlog       /  301
+/vlog/      /  301
+/vlog/*     /  301
+/blog       /  301
+/blog/      /  301
+/blog/*     /  301
