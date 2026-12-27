@@ -1,60 +1,46 @@
 # marioc.tech
 
-One centred links page. Plain HTML and Tailwind v4, built with Vite. No framework, no tracking.
-Near-black and white carry the page; the violet accent only lifts the ring, the main button, the caps line and hovers.
+A small 3D neighbourhood you can walk around in, plus two normal pages.
+
+- `/` the start page and the game
+- `/links` all my links
+- `/simple` the simple website. It also runs on the computer and the phone inside the game.
+
+Built with Vite, plain JavaScript, Tailwind v4 and three.js. No analytics, no cookies.
+The game remembers finished jobs and muscles in the browser (localStorage).
 
 ## Run it
 
-```bash
-npm install
-npm run dev
-```
+    npm install
+    npm run dev
+    npm run build
 
-## Change things
+Node 20.19 or newer. Cloudflare Pages: build command `npm run build`, output folder `dist`.
+Work happens on `dev`. `main` is what visitors see.
 
-Everything people see is in `index.html`.
+## Where to change things
 
-- **A link:** each `<a class="link">` inside the "Find me online" list. Copy one to add another.
-- **The status pill:** "Right now I'm building a website checker", under the bio. Keep it to what you're building, never where you are.
-- **Push one video:** in the featured card, change the button's `href`, the title and the byline.
-- **Sitetest launch:** a ready row sits at the top of the links list, commented out. Add the live address, remove the comment lines, update the status pill.
-- **Work with me:** the last row in the links list, a `mailto:` link to me@marioc.tech. Change the address in both places if it ever moves.
-- **Share image:** `public/og-image.jpg`, 1200 × 630.
-- **Colours and font:** the `@theme` block in `src/input.css`. The accent is the `--color-accent*` tokens.
-- **Background:** `.nebula` in `src/input.css`. To calm it down, lower the alpha values in `.n1` to `.n4`.
+| What | File |
+| --- | --- |
+| Name, tagline, about, stack, email | `src/data/site.js` |
+| Links | `src/data/links.js` |
+| Projects on the studio wall and the simple page | `src/data/projects.js` |
+| Jobs, jokes and what people say | `src/data/game.js` |
+| Radio stations | `src/game/radio.js` |
+| Buildings, beach, street | `src/game/world.js` |
+| Inside the studio and my place | `src/game/rooms.js` |
+| What you can do and where | `src/game/index.js`, look for `actions()` |
+| The people themselves | `tools/character/body.js`, then `npm run character` |
 
-The profile block (avatar, name, bio, status) deliberately has no fade-in. It's the page's main paint, which Google measures, and a fade from invisible stops browsers recording it.
+The people are sculpted from code during the build (about 15 seconds). Pictures are normal files in
+`src/assets/pictures`. Both end up in `src/assets/generated`, which is remade by the build.
 
-When the page changes in a way you want Google to notice, update `dateModified` in the JSON-LD and `lastmod` in `public/sitemap.xml`.
+## Show the real cwd.studio inside the game
 
-## Deploy on Cloudflare Pages
+cwd.studio currently tells browsers not to show it inside other websites. To allow this one:
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Environment variable: `NODE_VERSION` = `22`
+1. In the `_headers` file of cwd.studio, change `frame-ancestors 'self'` to
+   `frame-ancestors 'self' https://marioc.tech` and remove the `X-Frame-Options` line.
+2. Here, set `showCwdInside: true` in `src/data/site.js`.
 
-`public/_headers` sets the security and caching headers. `public/_redirects` sends the old site's addresses (`/links`, `/work`, `/blog`, `/vlog`) to the home page. `/uses` is deliberately not redirected, so the planned /uses page can go there. Cloudflare serves `404.html` for anything else that doesn't exist.
-
-## Files
-
-```
-marioc.tech/
-├── public/
-│   ├── _headers
-│   ├── _redirects
-│   ├── apple-touch-icon.png
-│   ├── favicon.ico
-│   ├── fonts/            Source Sans 3, latin subset, SIL Open Font License
-│   ├── og-image.jpg
-│   ├── robots.txt
-│   └── sitemap.xml
-├── src/
-│   ├── assets/images/avatar-round.webp
-│   ├── input.css
-│   └── main.js           the share button
-├── .gitignore
-├── 404.html
-├── index.html
-├── package.json
-└── vite.config.js
-```
+Until then the computers in the game show the work, with a button to the real site.

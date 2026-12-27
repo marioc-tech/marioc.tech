@@ -1,13 +1,7 @@
-# The old site had these pages. Anyone arriving from an old link lands on the new page.
-# /uses is left alone on purpose: a real /uses page is planned for December.
-/links      /  301
-/links/     /  301
-/work       /  301
-/work/      /  301
-/work/*     /  301
-/vlog       /  301
-/vlog/      /  301
-/vlog/*     /  301
-/blog       /  301
-/blog/      /  301
-/blog/*     /  301
+# Old addresses. /links and /simple are real pages, so they are not listed here.
+/work     /simple#work  302
+/work/*   /simple#work  302
+/vlog     /  301
+/vlog/*   /  301
+/blog     /  301
+/blog/*   /  301

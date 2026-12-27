@@ -5,33 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Not found · Mario C.</title>
     <meta name="description" content="This page is not on marioc.tech." />
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#09080E" />
+    <meta name="theme-color" content="#1a1118" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" src="/src/main.js"></script>
+    <link rel="preload" href="/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="author" content="Mario C." />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/src/input.css" />
   </head>
 
-  <body class="font-sans">
-    <div class="nebula" aria-hidden="true">
-      <i class="n1"></i><i class="n3"></i><i class="n2"></i><i class="n4"></i>
-      <div class="dots"></div>
-    </div>
-
-    <main class="page profile">
-      <p class="caps mt-16">Error 404</p>
-      <h1 class="name">Nothing here.</h1>
-      <p class="bio">This page doesn’t exist, or it moved when the site was rebuilt.</p>
-
-      <a class="cta rise d1 mx-auto mt-10 max-w-xs" href="/">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5m0 0 6-6m-6 6 6 6" />
-        </svg>
-        <span><span class="t1">Back to marioc.tech</span><span class="t2">All my links</span></span>
-      </a>
+  <body>
+    <main class="column lost">
+      <p class="code">404</p>
+      <h1>Wrong street.</h1>
+      <p class="lead">There’s nothing at this address. The duck hasn’t seen it either.</p>
+      <p class="buttons"><a class="button" href="/">Back to the neighbourhood</a><a class="button button-dark" href="/links">Just the links</a></p>
     </main>
-
-    <footer class="foot">© 2026 Mario C.</footer>
   </body>
 </html>
